@@ -264,7 +264,7 @@
   .news-date-btn{font-family:inherit; font-size:12.5px; font-weight:700; color:var(--wood-d); background:#fff8ec; border:2px solid var(--wood); border-radius:999px; padding:4px 12px; cursor:pointer;}
   .news-date-btn.active{background:var(--green); border-color:var(--green-d); color:#fff;}
   #btn-news-toggle{position:relative;}
-  .news-badge{position:absolute; top:-8px; right:-2px; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:#e23b3b; color:#fff; font-size:12px; font-weight:900; line-height:20px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.35); box-sizing:border-box;}
+  .news-dot{position:absolute; top:-4px; right:-2px; width:12px; height:12px; border-radius:50%; background:#e23b3b; box-shadow:0 1px 3px rgba(0,0,0,.35);}
   .news-post ul{margin-top:6px;}
   .howto-table td{word-break:keep-all; line-break:strict;}
   .result-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px;}
@@ -383,7 +383,7 @@
     </div>
     <div class="board">
       <div class="quote-wrap"><span class="quote-label">Love English</span><span class="quote-text" id="quote-text"></span><span class="quote-ja" id="quote-ja"></span><span class="quote-by" id="quote-by"></span></div>
-      <button type="button" class="btn-sub" id="btn-news-toggle" style="width:100%; margin-bottom:10px;"><span id="news-label">Moku-Mokuけいじばんを開く</span><span class="news-badge" id="news-badge">1</span></button>
+      <button type="button" class="btn-sub" id="btn-news-toggle" style="width:100%; margin-bottom:10px;"><span id="news-label">Moku-Mokuけいじばんを開く</span><span class="news-dot" id="news-dot"></span></button>
       <div class="paper howto hidden" id="news-box" style="margin-bottom:12px;">
         <b>Moku-Mokuけいじばん</b>
         <div class="news-dates" id="news-dates"></div>
@@ -395,7 +395,7 @@
           <li>この「Moku-Mokuけいじばん」を開設しました</li>
           <li>「遊び方」を短くまとめ直しました</li>
           <li>「遊び方」にランクの降格ルールを追記しました</li>
-          <li>けいじばんのボタンに赤丸バッジで件数を表示し、日付を選んで読める形にしました</li>
+          <li>けいじばんは、新しいお知らせがあるときだけ赤丸ドットがつく形にしました。日付を選んで読めます</li>
           <li>日替わりフレーズが初回表示されない不具合を修正しました</li>
         </ul>
         </div>
@@ -4091,10 +4091,12 @@ document.addEventListener("DOMContentLoaded", function(){
   var newsBtn = document.getElementById("btn-news-toggle");
   var newsPosts = newsBox.querySelectorAll(".news-post");
   var newsDatesEl = document.getElementById("news-dates");
+  var NEWS_SEEN_KEY = "moku-moku-news-seen-v1";
+  function newsSeen(){ try { return parseInt(localStorage.getItem(NEWS_SEEN_KEY) || "0", 10) || 0; } catch(e){ return 0; } }
   function newsLabel(){
     var h = newsBox.classList.contains("hidden");
     document.getElementById("news-label").textContent = "Moku-Mokuけいじばんを" + (h ? "開く" : "閉じる");
-    document.getElementById("news-badge").textContent = newsPosts.length;
+    document.getElementById("news-dot").style.display = (newsPosts.length > newsSeen()) ? "" : "none";
   }
   function selectNewsDate(idx){
     for(var i = 0; i < newsPosts.length; i++){ newsPosts[i].style.display = (i === idx) ? "" : "none"; }
@@ -4111,7 +4113,11 @@ document.addEventListener("DOMContentLoaded", function(){
   });
   if(newsPosts.length) selectNewsDate(newsPosts.length - 1);
   newsLabel();
-  newsBtn.addEventListener("click", function(){ newsBox.classList.toggle("hidden"); newsLabel(); });
+  newsBtn.addEventListener("click", function(){
+    newsBox.classList.toggle("hidden");
+    if(!newsBox.classList.contains("hidden")){ try { localStorage.setItem(NEWS_SEEN_KEY, String(newsPosts.length)); } catch(e){} }
+    newsLabel();
+  });
   document.getElementById("btn-to-calendar").addEventListener("click", function(){ renderCalendar(); show("screen-calendar"); });
   document.getElementById("btn-cal-home").addEventListener("click", function(){ updateBookCount(); show("screen-start"); });
   document.getElementById("btn-result-janken").addEventListener("click", function(){ jkStart(); });
