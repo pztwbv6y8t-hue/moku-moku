@@ -256,6 +256,10 @@
   .cal-day.studied{background:#7cb342; color:#fff;}
   .cal-day.today{outline:2px solid #ffe9b8;}
   .cal-stats{text-align:center; font-size:13px; font-weight:700; color:#ffe9b8; margin:0 0 10px;}
+
+  .howto-table{width:100%; border-collapse:collapse; margin:8px 0; font-size:13px;}
+  .howto-table th,.howto-table td{border:1px solid #d8c491; padding:5px 7px; text-align:left;}
+  .howto-table th{background:#f3e3c2; white-space:nowrap; width:26%;}
   .result-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px;}
   .result-box{background:#fffdf4; border:2px solid #e3d3ae; border-radius:12px; text-align:center; padding:10px 2px;}
   .result-box .k{display:block; font-size:11px; font-weight:800; color:var(--ink-soft);}
@@ -374,28 +378,29 @@
       <div class="quote-wrap"><span class="quote-label">Love English</span><span class="quote-text" id="quote-text"></span><span class="quote-ja" id="quote-ja"></span><span class="quote-by" id="quote-by"></span></div>
       <button type="button" class="btn-sub" id="btn-howto-toggle" style="width:100%; margin-bottom:10px;">遊び方を開く</button>
       <div class="paper howto hidden" id="howto-box">
-        落ちてくる葉っぱの英単語を見て、地面に着く前に
-        <b>正しい日本語の意味</b>をタップしよう。
-        <ul>
-          <li>1回 <b>30秒</b>、葉っぱは<b>2枚同時に</b>落ちてくるよ。選択肢は<b>列ごとに3択</b>で、左の葉っぱの答えは左列、右の葉っぱの答えは右列にだけあるよ</li>
-          <li>正解 <b>+100点</b>（コンボでボーナス）、ミスは <b>−50点</b> でコンボが0に戻るだけ。ゲームオーバーはないよ</li>
-          <li>コンボが増えるのは、葉っぱが出てから <b>3秒以内</b> に答えたときだけ。ゆっくり正解しても点は入るけど、コンボは増えないよ</li>
-          <li>地面に落ちた単語は「苦手単語帳」に残って、例文と発音で復習できるよ</li>
-          <li>スタート前に、その回に出る<b>10語の予習リスト</b>が出るよ。単語をタップすると例文と発音が確認できるよ</li>
-          <li>発音は、端末のマナーモード（消音）がオンだと聞こえないことがあるよ</li>
-          <li>単語にはランクがあるよ。別のプレイでもミスなく正解できると、<b>うろ覚え → 覚えた → 完璧</b>と上がっていくよ</li>
-          <li>Your score earns you <b>Janken Cards</b> (1 card for every 600 points). From the result screen, go to <b>Ultimate Janken</b> and battle a friend face-to-face</li>
-          <li><b>広告なし・ライフなし・回数制限なし</b></li>
-        </ul>
+        葉っぱの英単語に合う日本語を、着く前にタップ！（30秒・2枚同時・列ごとに3択）
+        <table class="howto-table">
+          <tr><th>正解</th><td>+100点（コンボでボーナス）</td></tr>
+          <tr><th>ミス・落下</th><td>−50点、コンボ0。ゲームオーバーなし</td></tr>
+          <tr><th>コンボ</th><td>出現から3秒以内の正解で増加</td></tr>
+          <tr><th>予習</th><td>開始前に10語。タップで例文・発音</td></tr>
+          <tr><th>落ちた単語</th><td>苦手単語帳に貯まる。復習・再クイズができる</td></tr>
+          <tr><th>ランク</th><td>ミスなし正解で うろ覚え→覚えた→完璧</td></tr>
+          <tr><th>ジャンケン</th><td>スコア600点でカード1枚。結果画面から対戦</td></tr>
+        </table>
+        広告なし・ライフなし・回数制限なし。発音はマナーモード（消音）だと聞こえないことがあるよ。
       </div>
 
-      <button type="button" class="btn-sub" id="btn-news-toggle" style="width:100%; margin-bottom:10px;">アップデート情報を開く</button>
+      <button type="button" class="btn-sub" id="btn-news-toggle" style="width:100%; margin-bottom:10px;">Moku-Mokuけいじばんを開く</button>
       <div class="paper howto hidden" id="news-box">
+        <b>Moku-Mokuけいじばん</b><br>
         <b>2026/11/29 のアップデート</b>
         <ul>
-          <li>日替わり表示が「Love English」になったよ（恋愛フレーズ68個・日本語訳つき）</li>
-          <li>復習の間隔を短くしたよ。忘れかけた単語が早めに出るようになったよ</li>
-          <li>学習カレンダーを追加したよ。勉強した日が一目で分かるよ</li>
+          <li>日替わり表示が「Love English」になりました（恋愛フレーズ68個・日本語訳つきです）</li>
+          <li>復習の間隔を短くしました。忘れかけた単語が早めに出るようになりました</li>
+          <li>学習カレンダーを追加しました。勉強した日が一目で分かります</li>
+          <li>この「Moku-Mokuけいじばん」を開設しました</li>
+          <li>「遊び方」を短くまとめ直しました</li>
         </ul>
       </div>
 
@@ -4071,7 +4076,7 @@ document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("btn-news-toggle").addEventListener("click", function(){
     var box = document.getElementById("news-box");
     var nowHidden = box.classList.toggle("hidden");
-    this.textContent = nowHidden ? "アップデート情報を開く" : "アップデート情報を閉じる";
+    this.textContent = nowHidden ? "Moku-Mokuけいじばんを開く" : "Moku-Mokuけいじばんを閉じる";
   });
   document.getElementById("btn-to-calendar").addEventListener("click", function(){ renderCalendar(); show("screen-calendar"); });
   document.getElementById("btn-cal-home").addEventListener("click", function(){ updateBookCount(); show("screen-start"); });
