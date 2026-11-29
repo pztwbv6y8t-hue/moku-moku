@@ -246,6 +246,16 @@
   .quote-text{display:block; font-size:17px; font-weight:900; line-height:1.45; color:#fff3d6; text-shadow:0 1px 0 var(--bark);}
   .quote-ja{display:block; margin-top:3px; font-size:13px; font-weight:700; line-height:1.5; color:#fff3d6; text-shadow:0 1px 0 var(--bark);}
   .quote-by{display:block; margin-top:4px; font-size:12px; font-weight:700; color:#ffe9b8; text-shadow:0 1px 0 var(--bark);}
+
+  .cal-wrap{margin-bottom:14px;}
+  .cal-title{font-size:15px; font-weight:900; color:#fff3d6; text-shadow:0 1px 0 var(--bark); margin:0 0 6px; text-align:center;}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:3px;}
+  .cal-dow{font-size:10px; font-weight:700; color:#ffe9b8; text-align:center; padding:2px 0;}
+  .cal-day{font-size:12px; font-weight:700; color:#fff3d6; text-align:center; padding:5px 0; border-radius:6px; background:rgba(0,0,0,.15);}
+  .cal-day.empty{background:transparent;}
+  .cal-day.studied{background:#7cb342; color:#fff;}
+  .cal-day.today{outline:2px solid #ffe9b8;}
+  .cal-stats{text-align:center; font-size:13px; font-weight:700; color:#ffe9b8; margin:0 0 10px;}
   .result-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px;}
   .result-box{background:#fffdf4; border:2px solid #e3d3ae; border-radius:12px; text-align:center; padding:10px 2px;}
   .result-box .k{display:block; font-size:11px; font-weight:800; color:var(--ink-soft);}
@@ -379,6 +389,16 @@
         </ul>
       </div>
 
+      <button type="button" class="btn-sub" id="btn-news-toggle" style="width:100%; margin-bottom:10px;">アップデート情報を開く</button>
+      <div class="paper howto hidden" id="news-box">
+        <b>2026/11/29 のアップデート</b>
+        <ul>
+          <li>日替わり表示が「Love English」になったよ（恋愛フレーズ68個・日本語訳つき）</li>
+          <li>復習の間隔を短くしたよ。忘れかけた単語が早めに出るようになったよ</li>
+          <li>学習カレンダーを追加したよ。勉強した日が一目で分かるよ</li>
+        </ul>
+      </div>
+
       <p class="sec-label">レベルを選ぶ</p>
       <div class="level-row" role="group" aria-label="レベル選択">
         <button type="button" class="level-btn sel" data-level="1">
@@ -420,11 +440,24 @@
 
       <div class="start-stack">
         <button type="button" class="btn-wood" id="btn-to-book">🍂 苦手単語帳を見る</button>
+        <button type="button" class="btn-wood" id="btn-to-calendar">学習カレンダーを見る</button>
         <p class="book-count" id="book-count"></p>
       </div>
 
       <div class="play-row">
         <button type="button" class="btn-leaf" id="btn-play">あそぶ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 学習カレンダー画面 ===== -->
+  <section id="screen-calendar" class="hidden">
+    <h2 class="screen-title">学習カレンダー</h2>
+    <div class="board">
+      <p class="cal-stats" id="cal-stats"></p>
+      <div id="cal-months"></div>
+      <div class="stack">
+        <button type="button" class="btn-sub" id="btn-cal-home">スタートに戻る</button>
       </div>
     </div>
   </section>
@@ -2689,9 +2722,9 @@ function setRankManual(en, rank){
   p.clearPlays = rank;
   if(rank < 3) p.perfectChecks = 0;
   if(rank === 0) p.due = now;
-  else if(rank === 1) p.due = now + 10*MIN;
-  else if(rank === 2) p.due = now + 1*DAY;
-  else p.due = now + 3*DAY;
+  else if(rank === 1) p.due = now + 5*MIN;
+  else if(rank === 2) p.due = now + 12*60*MIN;
+  else p.due = now + 1*DAY;
   prog[en] = p;
   saveProgress(prog);
 }
@@ -2826,12 +2859,12 @@ function applyPlayResults(stats){
     }
     // 次回出題予定（内部用・画面には出さない）
     if(p.rank === 0){ p.due = now; }
-    else if(p.rank === 1){ p.due = now + 10*MIN; }
-    else if(p.rank === 2){ p.due = now + 1*DAY; }
+    else if(p.rank === 1){ p.due = now + 5*MIN; }
+    else if(p.rank === 2){ p.due = now + 12*60*MIN; }
     else {
-      if(p.perfectChecks <= 0) p.due = now + 3*DAY;
-      else if(p.perfectChecks === 1) p.due = now + 7*DAY;
-      else p.due = now + 14*DAY;
+      if(p.perfectChecks <= 0) p.due = now + 1*DAY;
+      else if(p.perfectChecks === 1) p.due = now + 3*DAY;
+      else p.due = now + 7*DAY;
     }
     prog[en] = p;
   });
@@ -2839,7 +2872,7 @@ function applyPlayResults(stats){
 }
 
 /* ================= 画面切り替え ================= */
-var screens = ["screen-start","screen-preview","screen-game","screen-result","screen-book","screen-stage","screen-janken"];
+var screens = ["screen-start","screen-preview","screen-game","screen-result","screen-book","screen-stage","screen-janken","screen-calendar"];
 var QUOTES = [
   { text:"I like you.", ja:"\u541b\u304c\u597d\u304d\u3060\u3088", by:"\u7518\u3044\u30d5\u30ec\u30fc\u30ba" },
   { text:"I have a crush on you.", ja:"\u541b\u306b\u7247\u601d\u3044\u3057\u3066\u308b\u3093\u3060", by:"\u7518\u3044\u30d5\u30ec\u30fc\u30ba" },
@@ -2910,6 +2943,40 @@ var QUOTES = [
   { text:"I have decided to stick with love. Hate is too great a burden to bear.", ja:"\u611b\u3092\u9078\u3076\u3053\u3068\u306b\u3057\u305f\u3002\u618e\u3057\u307f\u306f\u80cc\u8ca0\u3046\u306b\u306f\u91cd\u3059\u304e\u308b\u8377\u7269\u3060\u304b\u3089", by:"Martin Luther King Jr." },
   { text:"All you need is love.", ja:"\u611b\u3053\u305d\u306f\u3059\u3079\u3066", by:"The Beatles" }
 ];
+/* ================= 学習カレンダー ================= */
+var STUDY_KEY = "moku-moku-study-days-v1";
+function dayKey(d){ return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
+function loadStudyDays(){ try{ var o = JSON.parse(localStorage.getItem(STUDY_KEY) || "{}"); return (o && typeof o==="object") ? o : {}; }catch(e){ return {}; } }
+function recordStudyDay(){ var days = loadStudyDays(); var k = dayKey(new Date()); days[k] = (days[k]||0) + 1; try{ localStorage.setItem(STUDY_KEY, JSON.stringify(days)); }catch(e){} }
+function calMonthEl(y, m, days, todayKey){
+  var box = document.createElement("div"); box.className = "cal-wrap";
+  var t = document.createElement("p"); t.className = "cal-title"; t.textContent = y + "年" + (m+1) + "月"; box.appendChild(t);
+  var g = document.createElement("div"); g.className = "cal-grid";
+  ["日","月","火","水","木","金","土"].forEach(function(w){ var c = document.createElement("div"); c.className = "cal-dow"; c.textContent = w; g.appendChild(c); });
+  var first = new Date(y, m, 1).getDay();
+  var last = new Date(y, m+1, 0).getDate();
+  for(var i=0;i<first;i++){ var e = document.createElement("div"); e.className = "cal-day empty"; g.appendChild(e); }
+  for(var dn=1; dn<=last; dn++){
+    var c2 = document.createElement("div"); var k = dayKey(new Date(y, m, dn));
+    c2.className = "cal-day" + (days[k] ? " studied" : "") + (k === todayKey ? " today" : "");
+    c2.textContent = dn; g.appendChild(c2);
+  }
+  box.appendChild(g); return box;
+}
+function renderCalendar(){
+  var days = loadStudyDays();
+  var total = Object.keys(days).length;
+  var streak = 0; var d = new Date();
+  if(!days[dayKey(d)]) d.setDate(d.getDate()-1);
+  while(days[dayKey(d)]){ streak++; d.setDate(d.getDate()-1); }
+  document.getElementById("cal-stats").textContent = "連続 " + streak + " 日 ／ 合計 " + total + " 日";
+  var wrap = document.getElementById("cal-months"); wrap.innerHTML = "";
+  var now = new Date();
+  for(var off=1; off>=0; off--){
+    var base = new Date(now.getFullYear(), now.getMonth()-off, 1);
+    wrap.appendChild(calMonthEl(base.getFullYear(), base.getMonth(), days, dayKey(now)));
+  }
+}
 function updateDailyQuote(){
   var tEl = document.getElementById("quote-text");
   if(!tEl) return;
@@ -3309,6 +3376,7 @@ function checkGoldMilestone(laneIdx){
   }
 }
 function startGame(pool, fallMs){
+  recordStudyDay();
   try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
   stopLoops();
   if(game && game.spawnTimeouts){ game.spawnTimeouts.forEach(function(id){clearTimeout(id);}); }
@@ -4000,6 +4068,13 @@ document.addEventListener("DOMContentLoaded", function(){
     var nowHidden = box.classList.toggle("hidden");
     this.textContent = nowHidden ? "遊び方を開く" : "遊び方を閉じる";
   });
+  document.getElementById("btn-news-toggle").addEventListener("click", function(){
+    var box = document.getElementById("news-box");
+    var nowHidden = box.classList.toggle("hidden");
+    this.textContent = nowHidden ? "アップデート情報を開く" : "アップデート情報を閉じる";
+  });
+  document.getElementById("btn-to-calendar").addEventListener("click", function(){ renderCalendar(); show("screen-calendar"); });
+  document.getElementById("btn-cal-home").addEventListener("click", function(){ updateBookCount(); show("screen-start"); });
   document.getElementById("btn-result-janken").addEventListener("click", function(){ jkStart(); });
   document.querySelectorAll(".jk-pick-row").forEach(function(row){
     var h = parseInt(row.getAttribute("data-hand"), 10);
