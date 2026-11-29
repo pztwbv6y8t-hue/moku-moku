@@ -260,6 +260,10 @@
   .howto-table{width:100%; border-collapse:collapse; margin:8px 0; font-size:13px;}
   .howto-table th,.howto-table td{border:1px solid #d8c491; padding:5px 7px; text-align:left;}
   .howto-table th{background:#f3e3c2; white-space:nowrap; width:30%;}
+  .news-dates{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px;}
+  .news-date-btn{font-family:inherit; font-size:12.5px; font-weight:700; color:var(--wood-d); background:#fff8ec; border:2px solid var(--wood); border-radius:999px; padding:4px 12px; cursor:pointer;}
+  .news-date-btn.active{background:var(--green); border-color:var(--green-d); color:#fff;}
+  .news-post ul{margin-top:6px;}
   .howto-table td{word-break:keep-all; line-break:strict;}
   .result-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px;}
   .result-box{background:#fffdf4; border:2px solid #e3d3ae; border-radius:12px; text-align:center; padding:10px 2px;}
@@ -377,10 +381,11 @@
     </div>
     <div class="board">
       <div class="quote-wrap"><span class="quote-label">Love English</span><span class="quote-text" id="quote-text"></span><span class="quote-ja" id="quote-ja"></span><span class="quote-by" id="quote-by"></span></div>
-      <button type="button" class="btn-sub" id="btn-news-toggle" style="width:100%; margin-bottom:10px;">Moku-Mokuけいじばんを閉じる</button>
-      <div class="paper howto" id="news-box" style="margin-bottom:12px;">
-        <b>Moku-Mokuけいじばん</b><br>
-        <b>2026/11/29 のアップデート</b>
+      <button type="button" class="btn-sub" id="btn-news-toggle" style="width:100%; margin-bottom:10px;">Moku-Mokuけいじばん（1）を開く</button>
+      <div class="paper howto hidden" id="news-box" style="margin-bottom:12px;">
+        <b>Moku-Mokuけいじばん</b>
+        <div class="news-dates" id="news-dates"></div>
+        <div class="news-post" data-date="2026/11/29">
         <ul>
           <li>日替わり表示が「Love English」になりました（恋愛フレーズ68個・日本語訳つきです）</li>
           <li>復習の間隔を短くしました。忘れかけた単語が早めに出るようになりました</li>
@@ -388,9 +393,10 @@
           <li>この「Moku-Mokuけいじばん」を開設しました</li>
           <li>「遊び方」を短くまとめ直しました</li>
           <li>「遊び方」にランクの降格ルールを追記しました</li>
-          <li>けいじばんを開閉ボタン式にしました（最初は開いた状態です）</li>
+          <li>けいじばんのボタンに件数を表示し、日付を選んで読める形にしました</li>
           <li>日替わりフレーズが初回表示されない不具合を修正しました</li>
         </ul>
+        </div>
       </div>
       <button type="button" class="btn-sub" id="btn-howto-toggle" style="width:100%; margin-bottom:10px;">遊び方を開く</button>
       <div class="paper howto hidden" id="howto-box">
@@ -4079,11 +4085,30 @@ document.addEventListener("DOMContentLoaded", function(){
     var nowHidden = box.classList.toggle("hidden");
     this.textContent = nowHidden ? "遊び方を開く" : "遊び方を閉じる";
   });
-  document.getElementById("btn-news-toggle").addEventListener("click", function(){
-    var box = document.getElementById("news-box");
-    var nowHidden = box.classList.toggle("hidden");
-    this.textContent = nowHidden ? "Moku-Mokuけいじばんを開く" : "Moku-Mokuけいじばんを閉じる";
+  var newsBox = document.getElementById("news-box");
+  var newsBtn = document.getElementById("btn-news-toggle");
+  var newsPosts = newsBox.querySelectorAll(".news-post");
+  var newsDatesEl = document.getElementById("news-dates");
+  function newsLabel(){
+    var h = newsBox.classList.contains("hidden");
+    newsBtn.textContent = "Moku-Mokuけいじばん（" + newsPosts.length + "）を" + (h ? "開く" : "閉じる");
+  }
+  function selectNewsDate(idx){
+    for(var i = 0; i < newsPosts.length; i++){ newsPosts[i].style.display = (i === idx) ? "" : "none"; }
+    var btns = newsDatesEl.querySelectorAll("button");
+    for(var j = 0; j < btns.length; j++){ btns[j].classList.toggle("active", j === idx); }
+  }
+  newsPosts.forEach(function(p, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "news-date-btn";
+    b.textContent = p.getAttribute("data-date");
+    b.addEventListener("click", function(){ selectNewsDate(i); });
+    newsDatesEl.appendChild(b);
   });
+  if(newsPosts.length) selectNewsDate(newsPosts.length - 1);
+  newsLabel();
+  newsBtn.addEventListener("click", function(){ newsBox.classList.toggle("hidden"); newsLabel(); });
   document.getElementById("btn-to-calendar").addEventListener("click", function(){ renderCalendar(); show("screen-calendar"); });
   document.getElementById("btn-cal-home").addEventListener("click", function(){ updateBookCount(); show("screen-start"); });
   document.getElementById("btn-result-janken").addEventListener("click", function(){ jkStart(); });
