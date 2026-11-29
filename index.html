@@ -377,9 +377,23 @@
     </div>
     <div class="board">
       <div class="quote-wrap"><span class="quote-label">Love English</span><span class="quote-text" id="quote-text"></span><span class="quote-ja" id="quote-ja"></span><span class="quote-by" id="quote-by"></span></div>
+      <div class="paper howto" id="news-box" style="margin-bottom:12px;">
+        <b>Moku-Mokuけいじばん</b><br>
+        <b>2026/11/29 のアップデート</b>
+        <ul>
+          <li>日替わり表示が「Love English」になりました（恋愛フレーズ68個・日本語訳つきです）</li>
+          <li>復習の間隔を短くしました。忘れかけた単語が早めに出るようになりました</li>
+          <li>学習カレンダーを追加しました。勉強した日が一目で分かります</li>
+          <li>この「Moku-Mokuけいじばん」を開設しました</li>
+          <li>「遊び方」を短くまとめ直しました</li>
+          <li>「遊び方」にランクの降格ルールを追記しました</li>
+          <li>けいじばんを常時表示にしました</li>
+          <li>日替わりフレーズが初回表示されない不具合を修正しました</li>
+        </ul>
+      </div>
       <button type="button" class="btn-sub" id="btn-howto-toggle" style="width:100%; margin-bottom:10px;">遊び方を開く</button>
       <div class="paper howto hidden" id="howto-box">
-        葉っぱの英単語に合う日本語を、着く前にタップ！（30秒・2枚同時・列ごとに3択）
+        葉っぱの英単語に合う日本語を、着く前にタップ！<br>（30秒・2枚同時・列ごとに3択）
         <table class="howto-table">
           <tr><th>正解</th><td>+100点（コンボでボーナス）</td></tr>
           <tr><th>ミス・落下</th><td>−50点、コンボ0。ゲームオーバーなし</td></tr>
@@ -392,19 +406,6 @@
         広告なし・ライフなし・回数制限なし。発音はマナーモード（消音）だと聞こえないことがあるよ。
       </div>
 
-      <button type="button" class="btn-sub" id="btn-news-toggle" style="width:100%; margin-bottom:10px;">Moku-Mokuけいじばんを開く</button>
-      <div class="paper howto hidden" id="news-box">
-        <b>Moku-Mokuけいじばん</b><br>
-        <b>2026/11/29 のアップデート</b>
-        <ul>
-          <li>日替わり表示が「Love English」になりました（恋愛フレーズ68個・日本語訳つきです）</li>
-          <li>復習の間隔を短くしました。忘れかけた単語が早めに出るようになりました</li>
-          <li>学習カレンダーを追加しました。勉強した日が一目で分かります</li>
-          <li>この「Moku-Mokuけいじばん」を開設しました</li>
-          <li>「遊び方」を短くまとめ直しました</li>
-          <li>「遊び方」にランクの降格ルールを追記しました</li>
-        </ul>
-      </div>
 
       <p class="sec-label">レベルを選ぶ</p>
       <div class="level-row" role="group" aria-label="レベル選択">
@@ -3001,6 +3002,8 @@ function show(id){
   if(id === "screen-start") updateDailyQuote();
 }
 
+updateDailyQuote();
+
 /* ================= 状態 ================= */
 var selectedLevel = 1;
 var MODE_KEY = "moku-moku-mode-v1";
@@ -4074,11 +4077,6 @@ document.addEventListener("DOMContentLoaded", function(){
     var box = document.getElementById("howto-box");
     var nowHidden = box.classList.toggle("hidden");
     this.textContent = nowHidden ? "遊び方を開く" : "遊び方を閉じる";
-  });
-  document.getElementById("btn-news-toggle").addEventListener("click", function(){
-    var box = document.getElementById("news-box");
-    var nowHidden = box.classList.toggle("hidden");
-    this.textContent = nowHidden ? "Moku-Mokuけいじばんを開く" : "Moku-Mokuけいじばんを閉じる";
   });
   document.getElementById("btn-to-calendar").addEventListener("click", function(){ renderCalendar(); show("screen-calendar"); });
   document.getElementById("btn-cal-home").addEventListener("click", function(){ updateBookCount(); show("screen-start"); });
