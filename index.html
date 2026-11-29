@@ -377,6 +377,7 @@
     </div>
     <div class="board">
       <div class="quote-wrap"><span class="quote-label">Love English</span><span class="quote-text" id="quote-text"></span><span class="quote-ja" id="quote-ja"></span><span class="quote-by" id="quote-by"></span></div>
+      <button type="button" class="btn-sub" id="btn-news-toggle" style="width:100%; margin-bottom:10px;">Moku-Mokuけいじばんを閉じる</button>
       <div class="paper howto" id="news-box" style="margin-bottom:12px;">
         <b>Moku-Mokuけいじばん</b><br>
         <b>2026/11/29 のアップデート</b>
@@ -387,7 +388,7 @@
           <li>この「Moku-Mokuけいじばん」を開設しました</li>
           <li>「遊び方」を短くまとめ直しました</li>
           <li>「遊び方」にランクの降格ルールを追記しました</li>
-          <li>けいじばんを常時表示にしました</li>
+          <li>けいじばんを開閉ボタン式にしました（最初は開いた状態です）</li>
           <li>日替わりフレーズが初回表示されない不具合を修正しました</li>
         </ul>
       </div>
@@ -4077,6 +4078,11 @@ document.addEventListener("DOMContentLoaded", function(){
     var box = document.getElementById("howto-box");
     var nowHidden = box.classList.toggle("hidden");
     this.textContent = nowHidden ? "遊び方を開く" : "遊び方を閉じる";
+  });
+  document.getElementById("btn-news-toggle").addEventListener("click", function(){
+    var box = document.getElementById("news-box");
+    var nowHidden = box.classList.toggle("hidden");
+    this.textContent = nowHidden ? "Moku-Mokuけいじばんを開く" : "Moku-Mokuけいじばんを閉じる";
   });
   document.getElementById("btn-to-calendar").addEventListener("click", function(){ renderCalendar(); show("screen-calendar"); });
   document.getElementById("btn-cal-home").addEventListener("click", function(){ updateBookCount(); show("screen-start"); });
