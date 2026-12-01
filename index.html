@@ -381,7 +381,8 @@
   .ghostbar-label{font-size:11px;color:#5b7a4a;white-space:nowrap;}
   .ghostbar-track{flex:1;height:8px;background:#e3ecd9;border-radius:5px;overflow:hidden;}
   #ghost-fill{height:100%;width:0%;background:#9db98a;}
-  #dopa-banner{position:absolute;left:50%;top:15%;transform:translateX(-50%);background:rgba(60,20,90,.88);color:#fff;font-weight:800;font-size:17px;padding:8px 16px;border-radius:20px;z-index:30;pointer-events:none;line-break:strict;text-align:center;max-width:88%;}
+  #dopa-banner-slot{display:none;height:34px;align-items:center;justify-content:center;margin-top:4px;}
+  #dopa-banner{background:rgba(60,20,90,.88);color:#fff;font-weight:800;font-size:14px;padding:5px 14px;border-radius:16px;pointer-events:none;line-break:strict;text-align:center;max-width:92%;}
   .speed-pop{position:absolute;transform:translateX(-50%);color:#ff7a00;font-weight:900;font-size:18px;text-shadow:0 1px 0 #fff,0 0 8px rgba(255,180,0,.8);z-index:25;pointer-events:none;transition:all .8s ease-out;opacity:1;}
   .speed-pop.rise{transform:translate(-50%,-46px);opacity:0;}
   #screen-game.fever #timebar-fill{background:linear-gradient(90deg,#ff6ec7,#ffb300);}
@@ -566,6 +567,7 @@
     <div class="timebar"><div id="timebar-fill"></div></div>
     <div id="brainbar" class="hidden"><span class="brainbar-label">脳汁</span><div class="brainbar-track"><div id="brain-fill"></div></div></div>
     <div id="ghostbar" class="hidden"><span class="ghostbar-label">前回の自分</span><div class="ghostbar-track"><div id="ghost-fill"></div></div><span class="ghostbar-label" id="ghost-diff"></span></div>
+    <div id="dopa-banner-slot"><div id="dopa-banner" class="hidden" aria-hidden="true"></div></div>
     <div class="field" id="field">
       <div class="field-lane left" aria-hidden="true"></div>
       <div class="field-lane right" aria-hidden="true"></div>
@@ -606,7 +608,6 @@
       </div>
       <div class="ground" aria-hidden="true"></div>
       <div class="combo-popup" id="combo-popup" aria-hidden="true"><span>Moku Moku!!!</span></div>
-      <div id="dopa-banner" class="hidden" aria-hidden="true"></div>
     </div>
     <div class="choices" id="choices">
       <div class="lane-choices lane-left" id="choices-0" aria-label="左の葉っぱの選択肢"></div>
@@ -3591,6 +3592,7 @@ function startGame(pool, fallMs){
   document.getElementById("screen-game").classList.remove("fever");
   document.getElementById("brainbar").classList.toggle("hidden", !dopaMode);
   document.getElementById("ghostbar").classList.toggle("hidden", !(dopaMode && ghostInfo()));
+  document.getElementById("dopa-banner-slot").style.display = dopaMode ? "flex" : "none";
   updateBrainbar();
   if(dopaMode && pool && pool.length){
     game.luckyEn = pool[Math.floor(Math.random()*pool.length)].en;
