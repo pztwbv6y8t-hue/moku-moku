@@ -475,7 +475,7 @@
         <button type="button" class="time-btn sel" data-sec="30">30秒</button>
         <button type="button" class="time-btn" data-sec="40">40秒</button>
         <button type="button" class="time-btn" data-sec="50">50秒</button>
-        <button type="button" class="time-btn hidden" id="time-btn-10" data-sec="10">10秒</button>
+        <button type="button" class="time-btn" id="time-btn-10" data-sec="10">10秒</button>
       </div>
 
       <p class="sec-label">発音（ゲーム中）</p>
@@ -490,7 +490,7 @@
         <button type="button" class="dopa-btn" data-dopa="1">ON（全部入り）</button>
       </div>
       <div class="paper howto hidden" id="dopa-box">
-        フィーバー、虹の葉っぱ、脳汁メーター、復活チャンス、ラッキー単語など、全部入りのモードです。時間に10秒が追加されます。
+        フィーバー、虹の葉っぱ、脳汁メーター、復活チャンス、ラッキー単語など、全部入りのモードです。
         <div class="mission-list" id="mission-list"></div>
         <p class="mission-note" id="chain-note"></p>
       </div>
@@ -3085,11 +3085,8 @@ function ghostInfo(){ try{ var o = JSON.parse(localStorage.getItem(GHOST_KEY) ||
 function chainInfo(){ try{ var o = JSON.parse(localStorage.getItem(CHAIN_KEY) || "null"); if(o && o.count) return o; }catch(e){} return {count:0, lastEnd:0}; }
 function updateDopaUI(){
   document.querySelectorAll(".dopa-btn").forEach(function(x){ x.classList.toggle("sel", (x.getAttribute("data-dopa")==="1")===dopaMode); });
-  var b10 = document.getElementById("time-btn-10");
-  if(b10) b10.classList.toggle("hidden", !dopaMode);
   var box = document.getElementById("dopa-box");
   if(box) box.classList.toggle("hidden", !dopaMode);
-  if(!dopaMode && selectedSec === 10){ selectedSec = 30; try{ localStorage.setItem(TIME_KEY, "30"); }catch(e){} updateTimeUI(); }
   renderMissions();
 }
 var dopaBannerTimer = null;
@@ -3201,7 +3198,7 @@ function dopaFinalize(){
 }
 var TIME_KEY = "moku-moku-time-v1";
 var selectedSec = 30;
-try{ var _ts = parseInt(localStorage.getItem(TIME_KEY), 10); if(_ts===30 || _ts===40 || _ts===50 || (_ts===10 && dopaMode)) selectedSec = _ts; }catch(e){}
+try{ var _ts = parseInt(localStorage.getItem(TIME_KEY), 10); if(_ts===30 || _ts===40 || _ts===50 || _ts===10) selectedSec = _ts; }catch(e){}
 function updateTimeUI(){
   document.querySelectorAll(".time-btn").forEach(function(x){ x.classList.toggle("sel", parseInt(x.getAttribute("data-sec"),10)===selectedSec); });
   var b = document.getElementById("btn-preview-start");
