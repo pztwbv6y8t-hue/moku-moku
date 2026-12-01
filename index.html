@@ -3798,7 +3798,7 @@ function answerInLane(laneIdx, en, btn){
     // ミスタップは、その列の対象単語の失敗として記録する（選んだダミー単語には記録しない）
     if(slot && slot.word){ var stNg = sessionStat(slot.word.en); if(stNg){ stNg.attempts++; stNg.failed = true; } }
     game.score -= 50;
-    if(dopaMode && game.shield > 0 && game.combo > 0){ game.shield--; showDopaBanner("復活チャンス！コンボを守った"); }
+    if(dopaMode && game.shield > 0 && game.combo > 0){ game.shield--; showDopaBanner("復活チャンス！コンボ継続"); }
     else { game.combo = 0; resetComboMilestone(); hideComboBig(); }
     if(dopaMode){ game.brain = Math.max(0, (game.brain || 0) - 20); updateBrainbar(); }
     if(btn){ btn.classList.add("wrong"); btn.disabled = true; }
@@ -3814,7 +3814,7 @@ function onMissSlot(slot){
   var btn = word ? buttonForEnInLane(slot.idx, word.en) : null;
   if(btn){ btn.classList.add("right"); btn.disabled = true; }
   game.score -= 50;
-  if(dopaMode && game.shield > 0 && game.combo > 0){ game.shield--; showDopaBanner("復活チャンス！コンボを守った"); }
+  if(dopaMode && game.shield > 0 && game.combo > 0){ game.shield--; showDopaBanner("復活チャンス！コンボ継続"); }
   else { game.combo = 0; resetComboMilestone(); hideComboBig(); }
   if(dopaMode){ game.brain = Math.max(0, (game.brain || 0) - 20); updateBrainbar(); }
   if(word){ recordWrong(word.en); var stMiss = sessionStat(word.en); if(stMiss){ stMiss.attempts++; stMiss.failed = true; } }
